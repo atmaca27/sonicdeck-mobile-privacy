@@ -19,6 +19,10 @@ small{display:block;color:var(--mute);font-size:.9rem}
 h1,h2{line-height:1.2;letter-spacing:-.035em;margin:0;text-wrap:balance}
 h1{font-size:clamp(2rem,6vw,3.4rem);margin:2.6rem 0 .8rem}
 h2{font-size:1.45rem}
+h3{margin:1.6rem 0 .5rem;font-size:1.13rem;line-height:1.35;color:var(--accent);break-after:avoid}
+dl{margin:0}
+dt{margin-top:1rem;font-weight:700;line-height:1.45;break-after:avoid}
+dd{margin:.25rem 0 0;text-wrap:pretty;overflow-wrap:anywhere}
 aside{padding:1.5rem;border-left:4px solid var(--accent);background:var(--soft);margin:2rem 0 0;border-radius:0 16px 16px 0}
 p{margin:1rem 0 0;text-wrap:pretty;overflow-wrap:anywhere}aside p:first-child{margin-top:0}
 section{padding:2rem 0;border-bottom:1px solid var(--line);scroll-margin-top:.75rem}
@@ -48,6 +52,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 <small>Son güncelleme · <time datetime="2026-12-30">30 Aralık 2026</time></small>
 <nav aria-label="Hızlı erişim">
 <a href="#veri-silme">Veri silme talebi</a>
+<a href="#izinler">Uygulama izinleri</a>
 <a href="#baglanti">Bağlantı güvenliği</a>
 <a href="#cihaz">Telefondaki veriler</a>
 </nav>
@@ -60,17 +65,42 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 <p><strong>Bağlantı bilgileri.</strong> Yayın sunucusu, bağlantıyı doğrulamak için yayın parolanızı alır. Kullandığınız protokole bağlı olarak kullanıcı adınız ve yayın yolu da sunucuya gönderilir. SonicDeck hesabı oluşturulmaz.</p>
 <p><strong>Canlı ses.</strong> Çaldığınız müzik, jingle ve efektler, açtığınız mikrofon ve izin verdiğiniz diğer sesler tek bir ses akışında birleşir. Sunucu bu akışı dinleyicilere iletebilir. Uygulama müzik klasörünüzü, çalma listenizi veya orijinal dosyalarınızı yayın sunucusuna yüklemez.</p>
 <p><strong>Yayın ve parça bilgileri.</strong> Sunucu radyo adını ve girdiyseniz web sitesi ile müzik türünü alır. Şarkı bilgisi açıksa parça başlığı, dosya adından alınan bir başlık veya elle yazdığınız metin de gönderilebilir. Bu bilgiler dinleyicilere görünebilir. Yeni profillerde açık olan bu özelliği yayına başlamadan önce Ayarlar → Şarkı bilgisi → “Şarkı bilgisini sunucuya gönder” seçeneğinden kapatabilirsiniz.</p>
-<p>Yayın arka planda ve ekran kapalıyken sürebilir. Otomatik yeniden bağlanma açıksa kesintiden sonra aktarım yeniden başlayabilir. “Sesi Kapat” yalnızca telefondaki dinlemeyi etkiler. Aktarımı sonlandırmak için Stüdyo ekranında veya bildirimde “Yayını durdur” seçeneğini kullanın.</p>
+<p>Yayın arka planda ve ekran kapalıyken sürebilir. Otomatik yeniden bağlanma açıksa kesintiden sonra aktarım yeniden başlayabilir. “Sesi Kapat” yalnızca telefondaki dinlemeyi etkiler. Aktarımı sonlandırmak için Stüdyo ekranında “Yayını durdur” veya bildirimde “Durdur” seçeneğini kullanın.</p>
 </section>
-<section>
-<h2>Mikrofon ve diğer uygulamaların sesi</h2>
-<p>Mikrofon başlangıçta kapalıdır. Açtığınızda çevrenizdeki sesler de duyulabilir. Mikrofon ve harici ses için Android ses kaydı izni gerekir. Mikrofonu uygulamadan kapatabilir, izni Android ayarlarından kaldırabilirsiniz.</p>
-<p>“Diğer uygulamaların sesini al” seçeneği Android’in ekran paylaşımı onayını kullanır. Yalnızca yakalanmasına izin verilen medya ve oyun sesleri yayına katılır. SonicDeck Mobile ekran görüntüsü veya video kaydetmez ve iletmez. Harici sesi uygulamadan veya Android’in paylaşım denetiminden kapatabilirsiniz.</p>
+<section id="izinler">
+<h2>Hangi izinleri neden istiyoruz?</h2>
+<p><strong>Telefonunuzdan müzik seçip yayın yapmak için mikrofonu açmanız veya ekran paylaşımına izin vermeniz gerekmez.</strong> Örneğin, yalnızca bir şarkı çalmak istiyorsanız dosyayı seçmeniz yeterlidir. Anons yapmak istediğinizde mikrofon izni gerekir.</p>
+<h3>Sizin onayınıza bağlı özellikler</h3>
+<dl>
+<dt>Ses kaydetme (mikrofon) · İsteğe bağlı</dt>
+<dd>Canlı yayında konuşmanızı dinleyicilere iletmek ve “Bas-konuş (PTT)” özelliğini kullanmak için gerekir. Mikrofon kapalı başlar. Açarsanız çevrenizdeki sesler de duyulabilir. Android, başka uygulamaların sesini almak için de bu izni ister. İzin vermezseniz yerel müzik ve efektlerle yayın yapabilirsiniz. İzin vermek tek başına MP3 kaydı başlatmaz.</dd>
+<dt>Ekran paylaşımı (diğer uygulamaların sesi) · İsteğe bağlı</dt>
+<dd>“Diğer uygulamaların sesini al” seçeneğini açtığınızda Android ayrıca ekran paylaşımı onayı ister. Örneğin, başka bir oynatıcıdaki müziği yayına katmak için bu onay gerekir. Yalnızca yakalanmasına izin verilen medya ve oyun sesleri alınır. SonicDeck Mobile ekran görüntüsü veya video kaydetmez ve iletmez. Onay vermezseniz dahili oynatıcıyla devam edebilirsiniz.</dd>
+<dt>Dosyalar ve klasörler · İsteğe bağlı</dt>
+<dd>Telefonunuzdan müzik, jingle veya efekt eklemek, çalma listesi içe aktarmak ya da yedek kaydetmek için Android’in dosya seçicisini kullanırsınız. Örneğin, tek bir MP3 dosyası veya bir müzik klasörü seçebilirsiniz. “Alt klasörleri de tara” seçeneğini işaretlerseniz seçtiğiniz klasörün içindeki alt klasörler de taranır. Uygulama tüm depolama alanına erişim izni istemez. Dosya seçmeden de bir internet radyosu adresi ekleyebilirsiniz.</dd>
+<dt>Bildirimler · İsteğe bağlı</dt>
+<dd>Android 13 ve üzeri sürümlerde, daha önce izin vermediyseniz yayını başlatırken bildirim izni istenebilir. Canlı yayın bildiriminden uygulamayı açmadan mikrofonu kapatabilir veya yayını durdurabilirsiniz. İzin vermezseniz yayın devam edebilir. Bu durumda kontrolleri Stüdyo ekranından kullanabilirsiniz.</dd>
+</dl>
+<p>Mikrofon ve bildirim izinlerini telefonunuzun Ayarlar → Uygulamalar → SonicDeck Mobile bölümünden değiştirebilirsiniz. Harici ses paylaşımını uygulamadan veya Android’in paylaşım denetiminden durdurabilirsiniz.</p>
+<h3>Android’in ayrı bir onay penceresi göstermediği izinler</h3>
+<dl>
+<dt>İnternet erişimi ve ağ durumunu kontrol etme</dt>
+<dd>Canlı yayını seçtiğiniz sunucuya göndermek, internet radyosu dinlemek, şarkı bilgisini iletmek ve dinleyici sayısını sorgulamak için internet erişimi gerekir. Ağ durumu bilgisi, örneğin Wi-Fi’dan mobil veriye geçtiğinizde bağlantı değişikliğini algılamaya ve otomatik yeniden bağlanma açıksa yayını sürdürmeye yardımcı olur.</dd>
+<dt>Ön plan hizmeti (medya oynatma, mikrofon ve ses paylaşımı)</dt>
+<dd>Başlattığınız yayının başka bir uygulamaya geçtiğinizde veya ekranı kapattığınızda sürebilmesini sağlar. Seçiminize göre müzik çalmaya, mikrofon sesinizi veya diğer uygulamaların izin verdiği sesi yayına aktarmaya yarar. Mikrofon ve harici ses için yukarıdaki onaylar yine gerekir.</dd>
+<dt>İşlemciyi uyanık tutma</dt>
+<dd>Yayın sırasında ekran kapansa bile telefonun sesi işlemeye ve sunucuya göndermeye devam etmesini sağlar. Ekranı açık tutmaz. Yayın sona erdiğinde uygulama bu kilidi bırakır.</dd>
+<dt>Ses ayarlarını değiştirme</dt>
+<dd>Harici bir ses kaynağı kullanırken “Sesi Kapat” seçeneğini onaylarsanız telefondaki medya sesini geçici olarak sessize alır. Bu işlem diğer uygulamaların medya sesini de etkileyebilir. Yayın devam eder. Kaynağı değiştirdiğinizde veya yayını bitirdiğinizde SonicDeck’in sessize aldığı medya sesi yeniden açılır.</dd>
+<dt>Titreşim</dt>
+<dd>“Bağlantı kopunca titreşim” seçeneğini açarsanız yayın bağlantısı kesildiğinde telefonunuzun titreşerek sizi uyarmasını sağlar.</dd>
+</dl>
 </section>
 <section id="baglanti">
 <h2>Bağlantı güvenliği</h2>
-<p><strong>Yeni yayın profillerinde TLS varsayılan olarak kapalıdır.</strong> TLS kapalıyken yayın parolası, ses ve yayın bilgileri ağ üzerinden şifrelenmeden gider. Şarkı bilgisi açıksa uygulama parça başlığını gönderirken yayın parolasını HTTP üzerinden tekrar kullanabilir. Ağ trafiğine erişebilen kişiler bu bilgileri görebilir.</p>
-<p>Yayın sağlayıcınızdan TLS destekleyen yayıncı adresini ve portunu öğrenin. Ayarlar’da “TLS ile şifreli bağlantı” seçeneğini açın. Bu seçenek, telefon ile yayın sunucusu arasındaki aktarımı şifreler. TLS açıkken uygulama sunucu sertifikasını ve alan adını doğrular. Şarkı bilgisi ve dinleyici sorguları için HTTPS kullanır. Ayrı bir şarkı bilgisi parolası yalnızca TLS açıkken kullanılabilir.</p>
+<p><strong>Yeni yayın profillerinde “TLS ile şifreli bağlantı” varsayılan olarak açıktır.</strong> Daha önce kaydettiğiniz profillerde seçtiğiniz ayar korunur. Yayından önce Ayarlar bölümünden profilinizin TLS seçeneğini kontrol edebilirsiniz.</p>
+<p>TLS açıkken telefonunuz ile yayın sunucusu arasındaki bağlantı şifrelenir. Uygulama sunucu sertifikasını ve alan adını doğrular. Şarkı bilgisi ve dinleyici sorguları için HTTPS kullanır. Yayın sağlayıcınızdan TLS destekleyen yayıncı adresini ve portunu öğrenebilirsiniz.</p>
+<p><strong>TLS’yi kapatırsanız</strong> uygulama yayına başlamadan önce sizi uyarır. Devam ederseniz yayın parolası, ses ve yayın bilgileri ağ üzerinden şifrelenmeden gider. Şarkı bilgisi açıksa uygulama parça başlığını gönderirken yayın parolasını HTTP üzerinden tekrar kullanabilir. Ağ trafiğine erişebilen kişiler bu bilgileri görebilir. Ayrı bir şarkı bilgisi parolası yalnızca TLS açıkken kullanılabilir.</p>
 <p>Dinleme bağlantısının HTTPS olması, yayıncı girişinin de şifreli olduğu anlamına gelmez. Sunucu yayını alır ve dinleyicilere kendi bağlantı ayarlarıyla iletir.</p>
 </section>
 <section>
