@@ -1,0 +1,44 @@
+--- a/libmp3lame/psymodel.c
++++ b/libmp3lame/psymodel.c
+@@ -300,6 +300,12 @@
+ 
+ 
+ 
++/* Modified by SonicDeck Mobile, 2026-12-28. Use exact binary32
++   thresholds only on the standard log10 path with LAME's default FLOAT. */
++#if !defined(USE_FAST_LOG) && !defined(FLOAT)
++#include "mask-index.h"
++#endif
++
+ /* addition of simultaneous masking   Naoki Shibata 2000/7 */
+ inline static FLOAT
+ vbrpsy_mask_add(FLOAT m1, FLOAT m2, int b, int delta)
+@@ -313,6 +319,20 @@
+ 
+     FLOAT   ratio;
+ 
++#if !defined(USE_FAST_LOG) && !defined(FLOAT)
++    FLOAT const high = m1 < m2 ? m2 : m1;
++    FLOAT const low = m1 < m2 ? m1 : m2;
++    if (low <= 0) {
++        if (m1 <= 0) return m2 < 0 ? 0 : m2;
++        return m1;
++    }
++    ratio = high / low;
++    if (abs(b) > delta)
++        return ratio < ma_max_i2 ? m1 + m2 : high;
++    if (ratio >= ma_max_i1)
++        return m1 + m2;
++    return (m1 + m2) * table2[sonic_mask_index(ratio)];
++#else
+     if (m1 < 0) {
+         m1 = 0;
+     }
+@@ -348,6 +368,7 @@
+         m1 = m2;
+     }
+     return m1;
++#endif
+ }
+ 
+ 

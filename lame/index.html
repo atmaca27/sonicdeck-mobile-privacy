@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>LAME lisansı ve kaynak kodu · SonicDeck Mobile</title>
+<meta name="description" content="SonicDeck Mobile’ın MP3 kodlama için kullandığı LAME 3.100 kütüphanesinin lisanslarını okuyun ve değiştirilmiş kaynak kodunu indirin.">
+<style>
+:root{--bg:#f3f8fa;--ink:#122638;--mute:#45586b;--accent:#08665e;--line:#ccdadc;--soft:#e2f4ef}
+@media(prefers-color-scheme:dark){:root{--bg:#091420;--ink:#edf6f8;--mute:#b3c6d8;--accent:#72e9cf;--line:#263d50;--soft:#102d32}}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
+main{width:min(100% - 40px,48rem);margin:auto;padding:2.5rem 0}
+header,footer,.brand,.actions,.row{display:flex;align-items:center;gap:14px}
+header,footer,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:1.5rem}
+header svg{width:56px;height:56px;border-radius:15px;flex:none}
+small{display:block;color:var(--mute);font-size:.9rem}
+a{color:var(--accent);text-underline-offset:.19em;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2{line-height:1.14;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{max-width:21ch;font-size:clamp(2rem,6vw,3.4rem);margin:2.25rem 0 1rem}
+h2{font-size:1.45rem}
+p{margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+p+p{margin-top:.85rem}
+.lead{font-size:1.12rem;max-width:62ch}
+aside{margin-top:1.65rem;background:var(--soft);border-radius:16px;padding:1.4rem 1.55rem}
+aside strong{font-size:1.18rem;letter-spacing:-.02em;display:block}
+aside p{margin-top:.42rem}
+.actions{flex-wrap:wrap;margin-top:1.12rem;gap:.55rem 1.25rem;font-size:.98rem}
+.actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+.download{background:var(--accent);color:var(--bg);text-decoration:none;padding:.68rem 1.12rem;gap:.55rem;border-radius:10px;justify-content:center}
+.download:hover{box-shadow:0 2px 0 currentcolor inset;filter:brightness(1.07)}
+.download small{font-weight:500;color:inherit;font-size:.82rem}.download span{line-height:1.45;text-align:left}.download svg{width:1.25rem;height:1.25rem;flex:none}
+section{padding:2rem 0;border-bottom:1px solid var(--line)}
+h2+p{margin-top:1rem}
+.row{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.row a{font-weight:650;flex:none;min-height:44px;display:flex;align-items:center}
+.row small{margin-top:.2rem}
+details{margin-top:1.05rem}
+summary{font-weight:650;color:var(--accent);cursor:pointer;padding:.4rem 0}
+code{overflow-wrap:anywhere;font-size:.94em}
+.hash{display:block;font-size:.86rem;line-height:1.6;padding:.7rem .9rem;background:var(--soft);border-radius:8px;margin:.4rem 0 .7rem;user-select:all}
+footer{padding:1.5rem 0;font-size:.9rem;color:var(--mute);flex-wrap:wrap}
+@media(max-width:35rem){main{padding:1.25rem 0}header{padding-bottom:1rem}header svg{width:45px;height:45px;border-radius:12px}.brand{gap:10px}h1{margin-top:1.5rem}.lead{font-size:1.03rem}aside{padding:1.05rem}.actions{gap:.25rem}.actions a{width:100%;justify-content:center}section{padding:1.55rem 0}.row{display:block}.row a{min-height:38px}body{font-size:1rem}}
+@media print{body{background:white;color:black;font-size:11pt}a,small{color:inherit}footer a{display:none}details>*,details:not([open])>*{display:block}aside,.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="bas">
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512" aria-hidden="true">
+    <path fill="#0B1726" d="M0,0 L108,0 L108,108 L0,108 Z"/>
+    <path stroke="#243E52" stroke-width="1.5" fill="none" d="M54,10 A44,44 0,1 1,54 98 A44,44 0,1 1,54 10"/>
+    <path stroke="#66DFC4" stroke-width="4" stroke-linecap="round" fill="#00000000" d="M33,29 C19,43 19,65 33,79 M75,29 C89,43 89,65 75,79 M42,38 C33,47 33,61 42,70 M66,38 C75,47 75,61 66,70"/>
+    <path fill="#66DFC4" d="M49,42 L64,54 L49,66 Z"/>
+    <path fill="#FF647D" d="M54,83 A3,3 0,1 1,54 89 A3,3 0,1 1,54 83"/>
+</svg>
+<div><b>SonicDeck Mobile</b><small>SonicDeck Studio</small></div></div></header>
+<h1>LAME lisansı ve kaynak kodu</h1>
+<p class="lead">SonicDeck Mobile, yayın sesini MP3’e dönüştürmek için <a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> kütüphanesini kullanır. Buradan lisansları inceleyebilir ve uygulamada kullanılan değişikliklerle birlikte kaynak kodunu indirebilirsiniz.</p>
+<aside aria-label="LAME kaynak paketi">
+<strong>LAME 3.100</strong>
+<small>SonicDeck Mobile 0.2.0 Beta 9.2 · Android · Sürüm kodu 60</small>
+<p>Paket, değişiklikleri uygulanmış kaynak kodunu, yamayı, lisansları ve Android için derleme araçlarını içerir. Uygulamayı kullanmak için bu dosyayı indirmeniz gerekmez.</p>
+<div class="actions">
+<a class="download" href="3.100/sonicdeck-lame-3.100-60.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Kaynak kodunu indir<small>ZIP · 1,56 MB</small></span></a>
+<a href="3.100/README.txt">Derleme ve yeniden bağlama</a>
+</div>
+</aside>
+<section aria-labelledby="lisanslar">
+<h2 id="lisanslar">Lisanslar</h2>
+<p>LAME ve SonicDeck Mobile’ın bu kütüphaneyi kullanımı GNU LGPL kapsamındadır. Kaynak dosyalarında belirtilen lisans koşulları ve telif bildirimleri geçerlidir.</p>
+<div class="row"><div>GNU Library General Public License <small>LAME 3.100 ile gelen özgün COPYING metni</small></div><a href="LGPL-2.0.txt">LGPL 2.0’ı oku</a></div>
+<div class="row"><div>GNU Lesser General Public License <small>ReplayGain ses düzeyi analizi dosyaları 2.1 veya sonraki bir sürümü belirtir.</small></div><a href="LGPL-2.1.txt">LGPL 2.1’i oku</a></div>
+<div class="row"><div>LAME projesinin kullanım notu<small>Özgün LICENSE dosyası</small></div><a href="LAME-LICENSE.txt">Kullanım notunu oku</a></div>
+</section>
+<section aria-labelledby="degisiklik">
+<h2 id="degisiklik">LAME’de ne değişti?</h2>
+<p>28 Aralık 2026’da MP3 kodlayıcının maskeleme tablosunda doğru satırı bulmak için kullandığı hesaplamayı değiştirdik. Kod, belirli durumlarda logaritma hesaplamak yerine sekiz sabit eşikle karşılaştırma yapıyor.</p>
+<p>Uygulama, <code>libmp3lame.so</code> dosyasını ayrı bir kütüphane olarak yükler. Kütüphaneyi değiştirebilir, kendi kullanımınız için uygulamayı uyumlu bir sürümle yeniden bağlayabilir ve bu değişikliklerdeki hataları ayıklamak için tersine mühendislik yapabilirsiniz.</p>
+<details>
+<summary>Yama dosyaları ve SHA-256 değerleri</summary>
+<p>Değiştirilmiş kod ZIP paketinin içindedir. Özgün LAME 3.100 kaynaklarına aynı değişikliği uygulamak için <a href="3.100/lame-mask.patch" download>lame-mask.patch</a>, <a href="3.100/mask-index.h" download>mask-index.h</a> ve <a href="3.100/apply-mask.sh" download>apply-mask.sh</a> dosyalarını birlikte kullanın.</p>
+<p>Kaynak paketinin SHA-256 değeri</p>
+<code class="hash">0485f93ae60008556d9286b5c5833277f19e92bc648423815b0e45b7e6c1e563</code>
+<p><a href="3.100/SHA256SUMS.txt">İndirme dosyalarının özetleri</a> · <a href="3.100/libraries.sha256.txt">Android kütüphanelerinin özetleri</a></p>
+</details>
+</section>
+<section aria-labelledby="telif">
+<h2 id="telif">Telif ve iletişim</h2>
+<p>LAME © The LAME Project ve katkıda bulunanlar. Kaynak paketi özgün telif bildirimlerini içerir. LAME, lisanslarında açıklandığı şekilde garanti verilmeden sunulur.</p>
+<p>Kaynak dosyalarına erişimle ilgili sorularınızı <a href="mailto:sonicdeckstudio@gmail.com">sonicdeckstudio@gmail.com</a> adresine iletebilirsiniz.</p>
+</section>
+<footer><a href="../">Gizlilik politikası</a><span>SonicDeck Studio · 31 Aralık 2026</span><a href="#bas">Başa dön ↑</a></footer>
+</main>
+</body>
+</html>
