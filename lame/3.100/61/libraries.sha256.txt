@@ -1,0 +1,4 @@
+bdc87ad1a270fb91359aa3f39c493d924652908f99b59dfad9fffda058dede54  lib/arm64-v8a/libmp3lame.so
+3f16c736ef85c96b5084c9d135b8cb90fadfe632cf16e48bbcb5b7f659525c1b  lib/armeabi-v7a/libmp3lame.so
+758b7fe0b8ec634699b47c02b0daf5bc13de95b93892b27f8a47f7fbf04b2204  lib/x86/libmp3lame.so
+15e42368acc99c929448dbf8858ff903ba714f58f97da0a9275a364cb774912a  lib/x86_64/libmp3lame.so
